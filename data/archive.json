@@ -16,7 +16,7 @@
       null
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1908_the_first_specimen.webp"
+    "image": "assets/archive/1908_the_first_specimen.png"
   },
   {
     "id": "AR-1934-014",
@@ -35,7 +35,7 @@
       39
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1934_shorebreaker.webp"
+    "image": "assets/archive/1934_shorebreaker.png"
   },
   {
     "id": "AR-1949-006",
@@ -54,7 +54,7 @@
       18
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1949_ironcoil.webp"
+    "image": "assets/archive/1949_ironcoil.png"
   },
   {
     "id": "AR-1958-003",
@@ -92,7 +92,7 @@
       11
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1963_the_lantern_swarm.webp"
+    "image": "assets/archive/1963_the_lantern_swarm.png"
   },
   {
     "id": "AR-1969-004",
@@ -111,7 +111,7 @@
       71
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1969_breakwater.webp"
+    "image": "assets/archive/1969_breakwater.png"
   },
   {
     "id": "AR-1973-008",
@@ -130,7 +130,7 @@
       4
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1973_threadmaw.webp"
+    "image": "assets/archive/1973_threadmaw.png"
   },
   {
     "id": "AR-1976-012",
@@ -149,7 +149,7 @@
       16
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1976_bastion_shell.webp"
+    "image": "assets/archive/1976_bastion_shell.png"
   },
   {
     "id": "AR-1981-005",
@@ -168,7 +168,7 @@
       23
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1981_red_marrow.webp"
+    "image": "assets/archive/1981_red_marrow.png"
   },
   {
     "id": "AR-1985-009",
@@ -187,7 +187,7 @@
       9
     ],
     "basis": "Retrospective estimate; historical reports incomplete",
-    "image": "assets/archive/1985_glasswing.webp"
+    "image": "assets/archive/1985_glasswing.png"
   },
   {
     "id": "AR-1987-007",
@@ -206,7 +206,7 @@
       7
     ],
     "basis": "Early recorded / reviewed reading",
-    "image": "assets/archive/1987_ripper.webp"
+    "image": "assets/archive/1987_ripper.png"
   },
   {
     "id": "AR-1992-016",
@@ -225,7 +225,7 @@
       14
     ],
     "basis": "Early recorded / reviewed reading",
-    "image": "assets/archive/1992_hollowback.webp"
+    "image": "assets/archive/1992_hollowback.png"
   },
   {
     "id": "AR-1997-021",
@@ -244,7 +244,7 @@
       3
     ],
     "basis": "Early recorded / reviewed reading",
-    "image": "assets/archive/1997_needle_colony.webp"
+    "image": "assets/archive/1997_needle_colony.png"
   },
   {
     "id": "AR-2001-002",
@@ -263,7 +263,7 @@
       48
     ],
     "basis": "Early recorded / reviewed reading",
-    "image": "assets/archive/2001_tidebreaker.webp"
+    "image": "assets/archive/2001_tidebreaker.png"
   },
   {
     "id": "AR-2005-013",
@@ -282,7 +282,7 @@
       52
     ],
     "basis": "Early recorded / reviewed reading",
-    "image": "assets/archive/2005_obsidian_maw.webp"
+    "image": "assets/archive/2005_obsidian_maw.png"
   },
   {
     "id": "AR-2008-009",
@@ -301,7 +301,7 @@
       2
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2008_ashcrawler.webp"
+    "image": "assets/archive/2008_ashcrawler.png"
   },
   {
     "id": "IK-04",
@@ -320,7 +320,7 @@
       303
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2009_bellower.webp"
+    "image": "assets/archive/2009_bellower.png"
   },
   {
     "id": "AR-2012-017",
@@ -339,7 +339,7 @@
       9
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2012_spindle.webp"
+    "image": "assets/archive/2012_spindle.png"
   },
   {
     "id": "IK-01",
@@ -358,7 +358,7 @@
       89
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2014_strider.webp"
+    "image": "assets/archive/2014_strider.png"
   },
   {
     "id": "IK-02",
@@ -377,7 +377,7 @@
       61
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2017_cinderback.webp"
+    "image": "assets/archive/2017_cinderback.png"
   },
   {
     "id": "IK-03",
@@ -396,7 +396,7 @@
       48
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2020_pale_gale.webp"
+    "image": "assets/archive/2020_pale_gale.png"
   },
   {
     "id": "AR-2022-023",
@@ -415,7 +415,7 @@
       75
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2022_crownspine.webp"
+    "image": "assets/archive/2022_crownspine.png"
   },
   {
     "id": "AR-2024-032",
@@ -434,7 +434,7 @@
       1
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2024_fleshmite_colony.webp"
+    "image": "assets/archive/2024_fleshmite_colony.png"
   },
   {
     "id": "AR-2025-018",
@@ -453,7 +453,7 @@
       2
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2025_razorhound.webp"
+    "image": "assets/archive/2025_razorhound.png"
   },
   {
     "id": "IK-05",
@@ -472,7 +472,7 @@
       67
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2026_white_husk.webp"
+    "image": "assets/archive/2026_white_husk.png"
   },
   {
     "id": "HK-12",
@@ -491,7 +491,7 @@
       37
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2028_gravemaw.webp"
+    "image": "assets/archive/2028_gravemaw.png"
   },
   {
     "id": "HK-19",
@@ -510,7 +510,7 @@
       17
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2030_mireclaw.webp"
+    "image": "assets/archive/2030_mireclaw.png"
   },
   {
     "id": "HK-27",
@@ -529,7 +529,7 @@
       24
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2031_dreadhorn.webp"
+    "image": "assets/archive/2031_dreadhorn.png"
   },
   {
     "id": "IK-06",
@@ -548,7 +548,7 @@
       407
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2032_stilljaw.webp"
+    "image": "assets/archive/2032_stilljaw.png"
   },
   {
     "id": "HK-31",
@@ -567,6 +567,6 @@
       12
     ],
     "basis": "Recorded field reading",
-    "image": "assets/archive/2033_velis_fang.webp"
+    "image": "assets/archive/2033_velis_fang.png"
   }
 ]
