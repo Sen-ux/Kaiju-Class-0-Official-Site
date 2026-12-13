@@ -9,7 +9,7 @@ const tracks=[
 ['06','In Between','SOUNDTRACK',130.032],
 ['07','Nothing on the Schedule','SOUNDTRACK',129.600],
 ['08','Out of Office','SOUNDTRACK',129.720]
-].map(([id,title,category,duration])=>({id,title,category,duration,file:'assets/music/'+encodeURIComponent(id+'-'+title+'.mp3')+'?v=20261213-audio-recovery'}));
+].map(([id,title,category,duration])=>({id,title,category,duration,file:'assets/music/'+encodeURIComponent(id+'-'+title+'.mp3')+'?v=20261213-audio-output'}));
 const $=id=>document.getElementById(id);
 const a=$('ka-audio'),panel=$('kdc-audio-panel'),toggle=$('ka-toggle'),play=$('ka-play'),power=$('ka-power'),seek=$('ka-seek'),volume=$('ka-volume'),mute=$('ka-mute'),status=$('ka-status');
 const iconPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7Z" fill="currentColor" stroke="none"/></svg>';
@@ -21,14 +21,17 @@ const save=(k,v)=>{try{localStorage.setItem('kdc.audio.'+k,String(v))}catch{}};
 const time=s=>{const n=Math.max(0,Math.round(Number(s)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 let index=Math.max(0,Math.min(tracks.length-1,Math.trunc(Number(read('track',0)))||0)), loaded=-1, request=0, wantsPlay=false, awaitingGesture=false;
 let resumeAt=Math.max(0,Number(read('position',0))||0),resumeTrack=index,lastSave=0;
-const savedVol=Number(read('volume',20));
-a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):20)/100;
+// Migrate the original unusually quiet default once, preserving deliberate mute/OFF and other saved volumes.
+const previousVol=Number(read('volume',65));
+const savedVol=read('volumeRevision','')!=='audible-v1'&&previousVol===20?65:previousVol;
+a.volume=(Number.isFinite(savedVol)?Math.max(0,Math.min(100,savedVol)):65)/100;
+save('volume',Math.round(a.volume*100));save('volumeRevision','audible-v1');
 a.muted=read('muted','false')==='true';
-let lastAudible=a.volume>0?a.volume:Math.min(1,Math.max(.01,(Number(read('lastVolume',20))||20)/100));
+let lastAudible=a.volume>0?a.volume:Math.min(1,Math.max(.01,(Number(read('lastVolume',65))||65)/100));
 const silent=()=>a.muted||a.volume===0;
 function restoreSound(){
- if(a.volume===0)a.volume=lastAudible;
- a.muted=false;
+ if(a.volume===0)a.volume=Math.max(.65,lastAudible);
+ a.defaultMuted=false;a.removeAttribute('muted');a.muted=false;
  save('volume',Math.round(a.volume*100));save('muted',false);
  updateVolume();
 }
@@ -72,6 +75,7 @@ function updatePlaying(){
  $('ka-power-label').textContent=restore?'UNMUTE':on?'ON':awaitingGesture?'PLAY':'OFF';
  $('ka-dock-play-icon').innerHTML=on&&!restore?iconPause:iconPlay;
  root.dataset.playing=String(playing&&!quiet);
+ $('ka-output').textContent=quiet?'SILENT — restore sound':`OUTPUT ${Math.round(a.volume*100)}% / DEFAULT DEVICE`;
  $('ka-signal').textContent=a.error?'RETRY':quiet&&on?'MUTED':wantsPlay||playing&&a.readyState<3?'BUFFERING':playing?'PLAYING':awaitingGesture?'READY':'STANDBY';
 }
 function updateVolume(){
@@ -82,7 +86,7 @@ function updateVolume(){
 function updateTime(){const duration=loaded===index&&Number.isFinite(a.duration)&&a.duration>0?a.duration:tracks[index].duration;const current=loaded===index&&Number.isFinite(a.currentTime)?a.currentTime:0;seek.max=String(duration);seek.value=String(Math.min(current,duration));seek.disabled=!(loaded===index&&Number.isFinite(a.duration)&&a.duration>0);$('ka-elapsed').textContent=time(current);$('ka-end').textContent=time(duration);$('ka-duration').textContent=time(duration);seek.setAttribute('aria-valuetext',time(current)+' of '+time(duration));seek.style.setProperty('--ka-fill',(Math.min(1,current/duration)*100)+'%')}
 const playlist=$('ka-playlist');
 for(const [i,t] of tracks.entries()){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.track=String(i);b.innerHTML='<span class="ka-number">'+t.id+'</span><span><span class="ka-song-title">'+t.title+'</span><span class="ka-song-category">'+t.category+'</span></span><span class="ka-song-time">'+time(t.duration)+'</span>';b.addEventListener('click',()=>{bag=[];history=[];select(i,true)});li.append(b);playlist.append(li)}
-function render(){const t=tracks[index];$('ka-index').textContent='TRACK '+t.id+' / 08';$('ka-cover-index').textContent=t.id;$('ka-dock-track').textContent=t.id+' / '+t.title;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
+function render(){const t=tracks[index];$('ka-index').textContent='TRACK '+t.id+' / 08';$('ka-cover-index').textContent=t.id;$('ka-dock-track').textContent=t.id+' / '+t.title;$('ka-title').textContent=t.title;$('ka-category').textContent=t.category;$('ka-direct-track').href=t.file;playlist.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));updateTime();updatePlaying()}
 function rememberPosition(force=false){if(loaded!==index||!Number.isFinite(a.currentTime))return;if(!force&&performance.now()-lastSave<3000)return;lastSave=performance.now();save('position',Math.round(a.currentTime*10)/10);}
 function load(){
  if(loaded===index&&!a.error&&a.getAttribute('src'))return;
@@ -117,6 +121,18 @@ function toggleDock(){
  if(silent()&&(wantsPlay||(!a.paused&&!a.error))){restoreSound();setStatus();return;}
  toggleMusic();
 }
+// A user-initiated recovery path also works when the media clock advances but
+// the visitor cannot hear it. Reopen the real MP3, retain its position, and
+// remove every element-level mute setting. Browser/OS mute remains external.
+function recoverOutput(){
+ const position=loaded===index&&Number.isFinite(a.currentTime)?Math.max(0,a.currentTime):resumeTrack===index?resumeAt:Math.max(0,Number(read('position',0))||0);
+ stop();
+ resumeTrack=index;resumeAt=position;loaded=-1;
+ a.volume=Math.max(.65,a.volume,lastAudible);lastAudible=a.volume;
+ save('lastVolume',Math.round(a.volume*100));restoreSound();
+ start(true);
+}
+$('ka-restore-sound').addEventListener('click',recoverOutput);
 function retryAutoplay(e){if(document.body.classList.contains('entry-locked'))return;if(!awaitingGesture||read('enabled','true')==='false'||!e.isTrusted)return;if(e.type==='keydown'&&(['Tab','Escape','Shift','Control','Alt','Meta'].includes(e.key)||e.repeat))return;const target=e.target;if(target instanceof Element&&target.closest('#kdc-audio')&&!target.closest('#ka-toggle'))return;start();}
 document.addEventListener('click',retryAutoplay);
 document.addEventListener('keydown',retryAutoplay);

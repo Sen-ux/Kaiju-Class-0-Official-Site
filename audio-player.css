@@ -87,3 +87,6 @@
  #ka-dock-play-icon svg{width:20px;height:20px}
  .ka-reveal-shell{right:8px;left:8px;width:auto}
 }
+
+/* Sound recovery remains inside the existing overlay, without moving the header. */
+.ka-output-tools{display:grid;gap:7px;margin-top:9px;padding-top:8px;border-top:1px solid #3b4447}.ka-output-label{font:700 9px/1.4 var(--mono,monospace);letter-spacing:.045em;color:var(--ka-dim)}.ka-output-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}.ka-output-actions button{border:1px solid #777064;border-radius:4px;padding:6px 9px;background:#29271e;color:var(--ka-accent);font:700 11px/1.2 Arial,sans-serif}.ka-output-actions button:hover{border-color:var(--ka-accent);background:#343124}.ka-output-actions a{pointer-events:auto;color:var(--ka-text);font:11px/1.4 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}.ka-output-actions a:hover{color:var(--ka-accent)}
