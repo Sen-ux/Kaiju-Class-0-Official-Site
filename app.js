@@ -197,7 +197,15 @@ const series=r.numberedSeries;
 return '<div class="personnel-tags"><span class="personnel-tag affiliation-tag">'+esc(r.affiliation||r.group)+'</span>'+(series?'<span class="personnel-tag series-tag'+(series.status==='Former operator'?' series-former':'')+'">'+esc(series.id+' · '+series.name)+(series.status==='Former operator'?' <small>FORMER</small>':'')+'</span>':'')+'</div>';
 }
 function personQuote(r,extra=''){return r.quote?'<blockquote class="personnel-quote'+extra+'"><span aria-hidden="true">“</span>'+esc(r.quote)+'<span aria-hidden="true">”</span></blockquote>':'';}
-function personCard(r){return '<article class="record personnel-record">'+art(r,'PERSONNEL / '+r.id)+'<div class="record-body"><div class="personnel-identity"><h3>'+esc(r.name)+'</h3>'+personnelTags(r)+'</div><p class="personnel-card-role">'+esc(r.role)+' · '+r.age+' years</p>'+personQuote(r)+(r.max!=null?'<div class="measure"><strong>'+r.max+'%</strong><span>'+(r.id==='16'?'CURRENT MAX RCP':'MAX RCP')+'</span></div><div class="meter"><i style="width:'+r.max+'%"></i></div>':'<span class="pill">NON-COMBAT PERSONNEL</span>')+'</div>'+btn('person',r.id)+'</article>';}
+// The cropped card asset is independent of the full official dossier image.
+const personnelFlagAssets=[['JP','Japan flag','assets/brand/japan-flag.png'],['KDC','Kaiju Defence Corps flag','assets/brand/kdc-flag.png']];
+function personnelFlags(){
+ return '<div class="personnel-flags" role="group" aria-label="Registry flags">'+personnelFlagAssets.map(([code,label,path])=>'<span class="personnel-flag" title="'+esc(label)+'"><span role="img" aria-label="'+esc(label+' pending')+'">'+esc(code)+'</span><img src="'+esc(path)+'" alt="'+esc(label)+'" loading="lazy" decoding="async" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span>').join('')+'</div>';
+}
+function personnelCardMedia(r){
+ return '<div class="personnel-media">'+art({...r,image:r.portraitImage||r.image},'PERSONNEL / '+r.id)+personnelFlags()+'</div>';
+}
+function personCard(r){return '<article class="record personnel-record">'+personnelCardMedia(r)+'<div class="record-body"><div class="personnel-identity"><h3>'+esc(r.name)+'</h3>'+personnelTags(r)+'</div><p class="personnel-card-role">'+esc(r.role)+' · '+r.age+' years</p>'+personQuote(r)+(r.max!=null?'<div class="measure"><strong>'+r.max+'%</strong><span>'+(r.id==='16'?'CURRENT MAX RCP':'MAX RCP')+'</span></div><div class="meter"><i style="width:'+r.max+'%"></i></div>':'<span class="pill">NON-COMBAT PERSONNEL</span>')+'</div>'+btn('person',r.id)+'</article>';}
 function dossierSection(number,title,content){return '<section class="dossier-section"><h3><span>'+number+'</span> '+esc(title)+'</h3><p>'+esc(content||'Not recorded.')+'</p></section>';}
 function personnelDossier(r){
 const d=r.dossier||{},series=r.numberedSeries,arms=series?data.arsenal.find(a=>a.id===series.id):null;

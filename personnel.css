@@ -9,16 +9,22 @@
 .tier-head{margin:20px 0 0;padding-bottom:6px;border-bottom:3px double currentColor;font:700 13px var(--mono);letter-spacing:2px;text-transform:uppercase}
 #personnel .personnel-toggle{scroll-margin-top:140px}
 #personnel .cards{grid-template-columns:minmax(0,1fr)}
-/* Official personnel artwork is landscape; preserve every edge of the source,
-   including the embedded identity plate. The rest of each record stays unchanged. */
-#personnel .record{display:grid;grid-template-columns:clamp(230px,36%,420px) minmax(0,1fr);grid-template-rows:1fr auto}
-#personnel .record>.art{grid-row:1/3;aspect-ratio:16/9;align-self:start;width:100%;min-width:0;min-height:0;max-height:none}
-#personnel .record>.art img{object-fit:contain;object-position:center}
+/* Cropped personnel cards; full dossiers retain the original landscape art. */
+#personnel .record{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:1fr auto}
+#personnel .record>.personnel-media{grid-row:1/3;grid-column:1;align-self:start;min-width:0;width:100%}
+#personnel .personnel-media>.art{aspect-ratio:2/3;width:100%;min-width:0;min-height:0;max-height:none}
+#personnel .personnel-media>.art img{object-fit:contain;object-position:center}
 #personnel .record>.record-body,#personnel .record>.open-record{grid-column:2;min-width:0}
-#personnel .command-unit .record{grid-template-columns:clamp(260px,40%,460px) minmax(0,1fr);border-top:4px solid #ffc400}
-@media(max-width:760px){
+#personnel .command-unit .record{grid-template-columns:220px minmax(0,1fr);border-top:4px solid #ffc400}
+/* Shared registry flags. The placeholders have the same footprint as loaded images. */
+.personnel-flags{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 5px;background:#222}
+.personnel-flag{position:relative;display:grid;place-items:center;box-sizing:border-box;width:42px;height:28px;flex:0 0 42px;overflow:hidden;border:1px solid #777064;background:#171717;color:#a5a39a;font:700 9px/1 var(--mono,monospace);letter-spacing:.04em}
+.personnel-flag img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#171717}
+.personnel-flag [hidden]{display:none!important}
+@media(max-width:620px){
  #personnel .record,#personnel .command-unit .record{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
- #personnel .record>.art{grid-row:1;grid-column:1;max-width:none;justify-self:stretch}
+ #personnel .record>.personnel-media{grid-row:1;grid-column:1;max-width:180px;justify-self:center}
+ #personnel .command-unit .record>.personnel-media{max-width:220px}
  #personnel .record>.record-body,#personnel .record>.open-record{grid-column:1}
 }
 
