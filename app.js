@@ -8,7 +8,7 @@ const art=(r,type)=>{
   // The image field is the authoritative record-to-asset mapping. Keep the
   // placeholder visible only until the real image successfully loads.
   const image=String(r.image||'');
-  const src=image.startsWith('assets/characters/')?image+'?v=20261214-personnel-portraits':image.startsWith('assets/archive/')?image+'?v=20261213-archive-render':image.startsWith('assets/armaments/sa-')?image+'?v=20261214-standard-images':(image.startsWith('assets/armaments/pa-')||image==='assets/armaments/meridian.png')?image+'?v=20261214-personal-images':image.startsWith('assets/armaments/')?image+'?v=20261214-numbered-images':image;
+  const src=image.startsWith('assets/characters/')?image+'?v=20261214-personnel-complete':image.startsWith('assets/archive/')?image+'?v=20261213-archive-render':image.startsWith('assets/armaments/sa-')?image+'?v=20261214-standard-images':(image.startsWith('assets/armaments/pa-')||image==='assets/armaments/meridian.png')?image+'?v=20261214-personal-images':image.startsWith('assets/armaments/')?image+'?v=20261214-numbered-images':image;
   return '<div class="art"><div class="placeholder"><strong>'+esc(r.id)+'</strong>ARTWORK PENDING</div>'+(src?'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(r.name)+'" onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true;this.previousElementSibling.hidden=false">':'')+'<span class="art-id">'+esc(type)+'</span></div>';
 };
 function personalArmamentArt(r){
