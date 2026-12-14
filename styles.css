@@ -16,8 +16,8 @@
 .dossier-meta .eyebrow{font-weight:800;color:#171717}
 .dossier-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
 .dossier-portrait{min-width:0;overflow:hidden;border:1px solid #cbc5b8;background:#171717}
-.dossier-portrait .art{aspect-ratio:3/4;min-height:240px}
-.dossier-portrait .art img{object-fit:cover;object-position:center 25%}
+.dossier-portrait .art{aspect-ratio:16/9;min-height:0;max-height:none;width:100%}
+.dossier-portrait .art img{object-fit:contain;object-position:center}
 .dossier-identity h2{font-size:clamp(28px,4vw,44px);line-height:1.07;overflow-wrap:anywhere;margin:0 0 10px}
 .dossier-role{font-weight:700;color:#6c675d;margin:12px 0}
 .dossier-identity .spec{margin-bottom:0}
@@ -38,7 +38,7 @@
 .dossier-series .eyebrow{color:#ffc400}
 .dossier-series p{color:#f3f0e9;margin:8px 0 0;font-size:14px}
 .dossier-footer{border-top:2px solid #171717;padding-top:14px;color:#625e56;font-size:11px;letter-spacing:.08em}
-@media(max-width:650px){#detail.personnel-detail{width:calc(100vw - 20px)}.personnel-dossier{padding:16px}.dossier-overview{grid-template-columns:1fr;gap:17px}.dossier-portrait .art{aspect-ratio:16/10;min-height:0}.dossier-rcp{padding:12px}.dossier-rcp-grid{gap:8px}.dossier-stat{padding:10px}.dossier-stat strong{font-size:25px}.dossier-identity h2{font-size:29px}.personnel-identity{gap:6px}.personnel-identity h3{flex-basis:100%}}
+@media(max-width:650px){#detail.personnel-detail{width:calc(100vw - 20px)}.personnel-dossier{padding:16px}.dossier-overview{grid-template-columns:1fr;gap:17px}.dossier-rcp{padding:12px}.dossier-rcp-grid{gap:8px}.dossier-stat{padding:10px}.dossier-stat strong{font-size:25px}.dossier-identity h2{font-size:29px}.personnel-identity{gap:6px}.personnel-identity h3{flex-basis:100%}}
 
 /* Full-height archive shell: keep the footer at the end of the page. */
 #site-shell{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}

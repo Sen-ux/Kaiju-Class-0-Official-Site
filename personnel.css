@@ -9,11 +9,18 @@
 .tier-head{margin:20px 0 0;padding-bottom:6px;border-bottom:3px double currentColor;font:700 13px var(--mono);letter-spacing:2px;text-transform:uppercase}
 #personnel .personnel-toggle{scroll-margin-top:140px}
 #personnel .cards{grid-template-columns:minmax(0,1fr)}
-#personnel .record{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:1fr auto}
-#personnel .record>.art{grid-row:1/3;aspect-ratio:4/5;align-self:start;width:100%}
+/* Official personnel artwork is landscape; preserve every edge of the source,
+   including the embedded identity plate. The rest of each record stays unchanged. */
+#personnel .record{display:grid;grid-template-columns:clamp(230px,36%,420px) minmax(0,1fr);grid-template-rows:1fr auto}
+#personnel .record>.art{grid-row:1/3;aspect-ratio:16/9;align-self:start;width:100%;min-width:0;min-height:0;max-height:none}
+#personnel .record>.art img{object-fit:contain;object-position:center}
 #personnel .record>.record-body,#personnel .record>.open-record{grid-column:2;min-width:0}
-#personnel .command-unit .record{grid-template-columns:250px minmax(0,1fr);border-top:4px solid #ffc400}
-@media(max-width:620px){#personnel .record,#personnel .command-unit .record{grid-template-columns:minmax(0,1fr)}#personnel .record>.art{grid-row:auto;max-width:260px;justify-self:center}#personnel .record>.record-body,#personnel .record>.open-record{grid-column:1}}
+#personnel .command-unit .record{grid-template-columns:clamp(260px,40%,460px) minmax(0,1fr);border-top:4px solid #ffc400}
+@media(max-width:760px){
+ #personnel .record,#personnel .command-unit .record{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+ #personnel .record>.art{grid-row:1;grid-column:1;max-width:none;justify-self:stretch}
+ #personnel .record>.record-body,#personnel .record>.open-record{grid-column:1}
+}
 
 /* Use identical centred typography for every personnel unit badge. */
 #personnel .personnel-toggle .group-code{display:flex;align-items:center;justify-content:center;min-width:0;padding:4px;white-space:nowrap;font:italic 700 18px/1.1 Arial,sans-serif;letter-spacing:.015em;text-align:center;-webkit-text-stroke:.3px currentColor}
