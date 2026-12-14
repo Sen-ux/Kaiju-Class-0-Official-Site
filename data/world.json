@@ -455,6 +455,7 @@
       "affiliation": "First Division",
       "numberedSeries": null,
       "personalArmament": "PA-01 Longinus",
+    "personalArmamentImage": "assets/armaments/pa-01.png",
       "dossier": {
         "background": "As captain of First Division, Reina carries responsibility for elite response to major threats and national deployments. Her exceptional RCP reflects years of development, but her command role also demands judgement about civilians, personnel and collateral consequences.",
         "temperament": "Calm, authoritative and quietly caring. She rarely needs to raise her voice to establish expectations. Outside duty she enjoys archery and tea, and her cooking is considerably less reliable than her combat performance.",
@@ -484,6 +485,7 @@
       "affiliation": "First Division",
       "numberedSeries": null,
       "personalArmament": "PA-02 Crosswind",
+    "personalArmamentImage": "assets/armaments/pa-02.png",
       "dossier": {
         "background": "Kaito comes from a traditional kaiju-hunting family and serves as First Division's vice-captain. His experience and exceptional sustained performance make him an important operational counterpart to Reina.",
         "temperament": "Relaxed, witty and teasing in ordinary conversation, but capable of immediate professional focus when circumstances change. He reads people well and uses humour without losing sight of responsibility.",
@@ -517,6 +519,7 @@
         "status": "Current operator"
       },
       "personalArmament": "Meridian",
+    "personalArmamentImage": "assets/armaments/meridian.png",
       "dossier": {
         "background": "Nozomi previously served in intelligence and now acts as First Division's operations commander. Her work connects reconnaissance, interpretation and elite response, with a particular emphasis on extracting useful information from changing conditions.",
         "temperament": "Methodical, intelligent, assertive and sarcastic. Prefers well-founded conclusions to dramatic guesses. Strategy games and pastries are among her ordinary interests outside duty.",
