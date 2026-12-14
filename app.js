@@ -198,7 +198,7 @@ return '<div class="personnel-tags"><span class="personnel-tag affiliation-tag">
 }
 function personQuote(r,extra=''){return r.quote?'<blockquote class="personnel-quote'+extra+'"><span aria-hidden="true">“</span>'+esc(r.quote)+'<span aria-hidden="true">”</span></blockquote>':'';}
 // The cropped card asset is independent of the full official dossier image.
-const personnelFlagAssets=[['JP','Japan flag','assets/brand/japan-flag.png'],['KDC','Kaiju Defence Corps flag','assets/brand/kdc-flag.png']];
+const personnelFlagAssets=[['JP','Japan flag','assets/brand/japan-flag.png?v=9a66f96fdb29'],['KDC','Kaiju Defence Corps flag','assets/brand/kdc-flag.png?v=fcbb8885dae4']];
 function personnelFlags(){
  return '<div class="personnel-flags" role="group" aria-label="Registry flags">'+personnelFlagAssets.map(([code,label,path])=>'<span class="personnel-flag" title="'+esc(label)+'"><span role="img" aria-label="'+esc(label+' pending')+'">'+esc(code)+'</span><img src="'+esc(path)+'" alt="'+esc(label)+'" loading="lazy" decoding="async" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></span>').join('')+'</div>';
 }
