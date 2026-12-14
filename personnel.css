@@ -12,7 +12,7 @@
 /* Cropped personnel cards; full dossiers retain the original landscape art. */
 #personnel .record{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-rows:1fr auto}
 #personnel .record>.personnel-media{grid-row:1/3;grid-column:1;align-self:start;min-width:0;width:100%}
-#personnel .personnel-media>.art{aspect-ratio:2/3;width:100%;min-width:0;min-height:0;max-height:none}
+#personnel .personnel-media>.art{aspect-ratio:137/216;width:100%;min-width:0;min-height:0;max-height:none}
 #personnel .personnel-media>.art img{object-fit:contain;object-position:center}
 #personnel .record>.record-body,#personnel .record>.open-record{grid-column:2;min-width:0}
 #personnel .command-unit .record{grid-template-columns:220px minmax(0,1fr);border-top:4px solid #ffc400}
