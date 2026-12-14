@@ -2,11 +2,15 @@
 
 Static companion website for the fictional 2038 military science-fiction setting. No framework, dependencies or build step.
 
+**Official live website:** https://sen-ux.github.io/Kaiju-Class-0-test-changes/
+
+This repository is the active production source. The original `Sen-ux/Kaiju-Class-0` repository is retained as the earlier version; no separate promotion is required for updates committed to this repository's `main` branch.
+
 ## Preview and publish
 
 Run `python -m http.server 8000` in the repository root and visit http://localhost:8000. The JSON files are fetched over HTTP; opening index.html directly may not work.
 
-For GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root) → Save. The usual project URL is https://sen-ux.github.io/Kaiju-Class-0/ after deployment. The site does not require an API key or backend.
+For GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root) → Save. The live project URL is https://sen-ux.github.io/Kaiju-Class-0-test-changes/ The site does not require an API key or backend.
 
 ## Artwork
 
@@ -217,7 +221,7 @@ The animated scroll-progress strip and scroll-dependent header shadow were remov
 - Removed: `kaiju-preview-full.zip`, `tools/prepare-release.mjs`, the saved-map-view bookmark, the pointer-driven card tilt (it never activated), and unused CSS (old site-view bar, fortitude ruler, dock copy).
 - Idle terminal ambience (`idle-screen.css` and `idle-screen.js`, also used by `visual-archive.html`): a very faint phosphor flicker, fine scanlines, a slow refresh band, a breathing status lamp and a slow block cursor after the module label in the header strip, a session clock beside "TEMP. ADMIN SESSION" (it counts from sign-in and carries on after a refresh) and a "Terminal effects" on/off switch in the footer, remembered for the visitor, which turns off the layer, lamp and cursor. The flicker has two polarities (white pulses for dark panels, dark pulses for the ivory pages) so it reads in every section. The layer is built after login, so the blackout hold stays pure black, and it is lifted above the dossier, search and 3D site view dialogs. It never takes pointer events, is compositor-only (opacity and transform, no blend modes), and is not built at all for reduced motion; it is also hidden when printing and in forced colours.
 - Start here (`incident-map.js`, `initialiseStartRow`): a row above the map with Strongest on record, Most recent, Earliest record, Linked specimen and Random record. The four featured records are worked out from `data/incidents.json` when the page loads, so nothing needs hand upkeep when records change. Each button pans to the record and opens the report sheet, resetting the filters first if they were hiding it.
-- Favicon and share preview (`assets/brand/`): `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` and a 1200 x 630 `share-card.png`, with Open Graph and Twitter tags in `index.html`. The share card address in `og:image` is the production address `https://sen-ux.github.io/Kaiju-Class-0/assets/brand/share-card.png`; change it there if the live address is different.
+- Favicon and share preview (`assets/brand/`): `favicon.svg`, `favicon-32.png`, and `apple-touch-icon.png` are provided. The canonical URL and Open Graph URL in `index.html` point to the live website. A 1200 x 630 `share-card.png` can be added later with matching Open Graph image tags; until then, the missing image is not advertised.
 - `404.html`: a themed "File not found" page for any missing address. It is deliberately self-contained (inline styles and icon) because GitHub Pages serves it at any depth, and it works out the way home from the address (`/<repository>/` on github.io).
 - Navigation: the MENU button now takes over up to 1230 px wide (it was 1180 px), because the six labels wrapped onto two lines between 1181 and about 1225 px. Type sizes are unchanged.
 - Smooth phase timeline in the 3D site view (`site-view.js`, `site-scape.js`, `site-view.css`): the Illustrative phase playback is now one continuous slider (30 steps per phase) instead of three or four fixed layers. Dragging, the Play button, the phase ticks and the arrow keys all drive the same position. The emergence route is drawn progressively, the damage zones, devastation patches, flames and smoke sweep out along the route, personnel and vehicles fade in, the fall marker and recovery vehicles arrive at the end, and labels fade with their layers. Choosing a tick glides to that phase, Play runs about 3 s per phase, and "Manual view" hands the layers back to the toggles. With reduced motion Play steps through whole phases (every 2.8 s) with no fading. Fading uses layer-owned copies of the materials, so the shared scene is never altered. Base (KDC facility) views have no playback, as before.
